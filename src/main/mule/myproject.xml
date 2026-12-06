@@ -24,6 +24,6 @@ http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/
 	destination : vars.destination
 }]]]></http:query-params>
 		</http:request>
-		<logger level="INFO" doc:name="Logger" doc:id="22f17155-cfb4-4a10-b67c-41be91e3b86c" message="my project flow will end"/>
+		<logger level="INFO" doc:name="Logger" doc:id="22f17155-cfb4-4a10-b67c-41be91e3b86c" message=" flow ended"/>
 	</flow>
 </mule>
