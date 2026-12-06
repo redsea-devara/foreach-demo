@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="19072020-52c8-4011-b7b3-14dadee09d7f" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<http:request-config name="HTTP_Request_configuration" doc:name="HTTP Request configuration" doc:id="599b2c5b-671b-4b18-b3bc-15bb4ef80a3d" >
+		<http:request-connection host="training4-american-ws.cloudhub.io" port="80" />
+	</http:request-config>
+	<flow name="myprojectFlow" doc:id="1b8eebf4-09ec-44e1-831e-c0964da50cdc" >
+		<http:listener doc:name="Listener" doc:id="a0ffd6f6-c14c-4d7a-a5bb-040c59e4312d" config-ref="HTTP_Listener_config" path="/myproject"/>
+		<logger level="INFO" doc:name="Logger" doc:id="993141d0-ed8b-4bdb-b6ae-3eb80c2a3c1c" message=" my project flow will be started"/>
+		<set-variable value="#[attributes.queryParams.origin]" doc:name="Set Variable" doc:id="36f88e7f-573c-47ac-b76d-1a0a2bd522f7" variableName="origin"/>
+		<set-variable value="#[attributes.queryParams.destination]" doc:name="Set Variable" doc:id="32709b0c-33a6-4b79-b74e-f0c9d654a29e" variableName="destination"/>
+		<http:request method="GET" doc:name="Request" doc:id="8534c767-a1d7-445e-99aa-b4e0315f9d12" config-ref="HTTP_Request_configuration" path="/api/flights">
+			<http:query-params ><![CDATA[#[output application/java
+---
+{
+	origin : vars.origin,
+	destination : vars.destination
+}]]]></http:query-params>
+		</http:request>
+		<logger level="INFO" doc:name="Logger" doc:id="22f17155-cfb4-4a10-b67c-41be91e3b86c" message="my project flow will end"/>
+	</flow>
+</mule>
