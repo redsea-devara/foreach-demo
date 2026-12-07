@@ -45,8 +45,17 @@
 						<applicationName>my-practice-project</applicationName>
 						<replicas>1</replicas>
 						<vCores>0.1</vCores>
-						<connectedAppClientId>${connectedAppClientId}</connectedAppClientId>
-						<connectedAppClientSecret>${connectedAppClientSecret}</connectedAppClientSecret>
+						<businessGroupId>
+                        986c4eda-d404-4319-9a2d-ef934b3b6b51
+                    </businessGroupId>
+						<connectedAppClientId>
+                        ${env.ANYPOINT_CLIENT_ID}
+                    </connectedAppClientId>
+
+                    <connectedAppClientSecret>
+                        ${env.ANYPOINT_CLIENT_SECRET}
+                    </connectedAppClientSecret>
+
 						<connectedAppGrantType>client_credentials</connectedAppGrantType>
 						<deploymentSettings>
 							<http>
