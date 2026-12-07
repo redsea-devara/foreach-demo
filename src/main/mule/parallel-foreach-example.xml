@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="e413dc6c-08d5-47ac-952b-855dd52212bf" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="parallel-foreach-exampleFlow" doc:id="d7440e37-8fa2-470f-9e88-8d260f443f90" >
+		<http:listener doc:name="Listener" doc:id="4e44bb5e-e101-409a-92de-ebe23da4a571" config-ref="HTTP_Listener_config" path="/basedon-conditions"/>
+		<logger level="INFO" doc:name="Logger" doc:id="e630f399-9637-4a4f-b263-cf238db91531" message="flow started "/>
+		<parallel-foreach doc:name="Parallel For Each" doc:id="46c7e1a6-5c3e-4d21-91b6-f1dd1d96c483" >
+			<choice doc:name="Choice" doc:id="049cce2a-0c1b-47f1-b841-699aec046eca">
+			<when expression="#[payload.id == 1]">
+				<ee:transform doc:name="Transform Message" doc:id="8af5c076-caee-4db6-91ef-0247144ba93d">
+					<ee:message>
+						<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+	id:payload.id,
+	fullname:payload.firstname ++ payload.lastname
+}]]></ee:set-payload>
+					</ee:message>
+				</ee:transform>
+			</when>
+			<when expression='#[payload.department == "IT"]'>
+				<ee:transform doc:name="Transform Message" doc:id="9817ddfc-b134-4e51-8a92-abbf42045970">
+					<ee:message>
+						<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{ 
+	department:payload.department ++ "-" ++ "Information Technology"
+}]]></ee:set-payload>
+					</ee:message>
+				</ee:transform>
+			</when>
+			<otherwise>
+				<ee:transform doc:name="Transform Message" doc:id="fabcb3dd-7018-4cd4-a0ec-379098f685e2">
+					<ee:message>
+						<ee:set-payload><![CDATA[%dw 2.0
+output application/java
+---
+{"MESSAGE":"DETAILS NOT FOUND"
+}]]></ee:set-payload>
+					</ee:message>
+				</ee:transform>
+			</otherwise>
+		</choice>
+		</parallel-foreach>
+		<ee:transform doc:name="Transform Message" doc:id="ec1a1869-6ad5-48a2-818e-541a1922f8a5" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</flow>
+</mule>
