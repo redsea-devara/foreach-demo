@@ -45,7 +45,9 @@
 						<applicationName>my-practice-project</applicationName>
 						<replicas>1</replicas>
 						<vCores>0.1</vCores>
-						<server>anypoint-exchange-v3</server>
+						<connectedAppClientId>${connectedAppClientId}</connectedAppClientId>
+						<connectedAppClientSecret>${connectedAppClientSecret}</connectedAppClientSecret>
+						<connectedAppGrantType>client_credentials</connectedAppGrantType>
 						<deploymentSettings>
 							<http>
 								<inbound>
