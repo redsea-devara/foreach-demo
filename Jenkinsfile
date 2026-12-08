@@ -1,26 +1,36 @@
+
 pipeline {
 
-  agent any
-  
-  stages {
-    stage('Build') {
-      steps {
-            bat 'mvn -B -U -e -V clean -gs %M2SETTINGS% -DskipTests package'
-      }
+    agent any
+
+    tools {
+        maven 'Maven-3.9'
     }
 
-    stage('Test') {
-      steps {
-          bat "mvn test"
-      }
-    }
+    stages {
 
-     stage('Deployment') {
-      
-      steps {
-            bat 'mvn -U -V -e -B -gs %M2SETTINGS% -DskipTests deploy -DmuleDeploy'
-      }
+        stage('Check Maven') {
+            steps {
+                bat 'mvn -version'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                bat 'mvn -B clean package -DskipTests'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                bat 'mvn test'
+            }
+        }
+
+        stage('Deployment') {
+            steps {
+                bat 'mvn -B deploy -DmuleDeploy -DskipTests'
+            }
+        }
     }
-    
-  }
 }
