@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="myproject-test-suite.xml" />
+	<munit:test name="myproject-test-suite-myprojectFlowTest" doc:id="660554c0-82dd-4a89-8c7c-065f615a0715" description="Test">
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to myprojectFlow" doc:id="fcc79074-6c04-46b4-96cc-55a486242ab8" name="myprojectFlow"/>
+		</munit:execution>
+		<munit:validation >
+			<logger level="INFO" doc:name="Logger" doc:id="019b8747-ee2f-433f-9b8b-23bdfcb061fa" message="#[payload]"/>
+			<munit-tools:assert doc:name="Assert expression" doc:id="68d5fe84-6ec0-42d2-8a59-7e96cfdbcf22" />
+		</munit:validation>
+	</munit:test>
+
+
+</mule>
